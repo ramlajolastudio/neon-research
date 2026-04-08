@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Observatory | Research Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#baa3ff",
+                        "on-primary-fixed-variant": "#370086",
+                        "on-secondary-container": "#e2c5ff",
+                        "inverse-surface": "#fcf8fd",
+                        "surface-container-highest": "#25252a",
+                        "secondary-container": "#573878",
+                        "surface-container-low": "#131316",
+                        "surface-container-lowest": "#000000",
+                        "on-primary-fixed": "#000000",
+                        "on-background": "#f0edf1",
+                        "surface-container-high": "#1f1f23",
+                        "secondary-fixed": "#e3c6ff",
+                        "on-error-container": "#ffb2b9",
+                        "background": "#0e0e11",
+                        "tertiary": "#b299ff",
+                        "on-primary": "#39008c",
+                        "tertiary-container": "#a589f8",
+                        "on-tertiary": "#31067e",
+                        "on-secondary-fixed-variant": "#614283",
+                        "inverse-on-surface": "#555458",
+                        "on-tertiary-fixed-variant": "#41208e",
+                        "on-surface-variant": "#acaaae",
+                        "primary": "#ba9eff",
+                        "on-secondary": "#4c2e6d",
+                        "primary-fixed": "#ae8dff",
+                        "secondary": "#d6b2fc",
+                        "on-secondary-fixed": "#432564",
+                        "secondary-dim": "#c8a5ed",
+                        "error-container": "#a70138",
+                        "outline": "#767579",
+                        "on-tertiary-fixed": "#1d0054",
+                        "primary-fixed-dim": "#a27cff",
+                        "primary-container": "#ae8dff",
+                        "on-tertiary-container": "#230062",
+                        "inverse-primary": "#6e3bd7",
+                        "on-surface": "#f0edf1",
+                        "tertiary-fixed-dim": "#ad92ff",
+                        "error-dim": "#d73357",
+                        "surface-variant": "#25252a",
+                        "secondary-fixed-dim": "#d9b5ff",
+                        "on-error": "#490013",
+                        "outline-variant": "#48474b",
+                        "tertiary-dim": "#a88cfb",
+                        "surface-dim": "#0e0e11",
+                        "on-primary-container": "#2b006e",
+                        "surface": "#0e0e11",
+                        "surface-tint": "#ba9eff",
+                        "surface-container": "#19191d",
+                        "primary-dim": "#8455ef",
+                        "error": "#ff6e84",
+                        "surface-bright": "#2c2c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e11;
+            color: #f0edf1;
+        }
+        .glass-panel {
+            background: rgba(31, 31, 35, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30 selection:text-primary">
+<!-- SideNavBar -->
+<aside class="h-full w-64 fixed left-0 top-0 bg-[#131316] relative after:content-[''] after:absolute after:right-0 after:top-[10%] after:h-[80%] after:w-[1px] after:bg-[#25252a] shadow-[48px_0_48px_rgba(240,237,241,0.04)] flex flex-col h-screen py-8 px-6 z-50">
+<div class="mb-12">
+<h1 class="text-xl font-bold tracking-tighter text-[#ba9eff] font-headline">Neon Observatory</h1>
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mt-1">High-Precision Research</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Projects (closest match to Dashboard/Home) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[#ba9eff] font-bold border-r-2 border-[#ba9eff] bg-[#1f1f23]" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-headline tracking-tight">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[#acaaae] hover:text-[#f0edf1] hover:bg-[#1f1f23]" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-headline tracking-tight">Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[#acaaae] hover:text-[#f0edf1] hover:bg-[#1f1f23]" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-headline tracking-tight">Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-[#acaaae] hover:text-[#f0edf1] hover:bg-[#1f1f23]" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-headline tracking-tight">Team</span>
+</a>
+</nav>
+<div class="mt-auto space-y-6">
+<button class="w-full py-4 rounded-xl bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed font-headline font-bold text-sm tracking-tight scale-95 active:scale-90 transition-transform">
+                New Research
+            </button>
+<div class="space-y-2 pt-6 border-t border-outline-variant/15">
+<a class="flex items-center gap-3 px-4 py-2 text-[#acaaae] hover:text-[#f0edf1] transition-colors font-headline text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#acaaae] hover:text-[#f0edf1] transition-colors font-headline text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-[#0e0e11]/60 backdrop-blur-xl border-b border-[#25252a]/15 flex justify-between items-center px-10 py-4">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container-high rounded-xl py-2 pl-10 pr-4 border-none text-sm font-body focus:ring-1 focus:ring-[#ba9eff]/30 transition-all outline-none" placeholder="Search research clusters..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-[#acaaae]">
+<button class="material-symbols-outlined hover:text-[#ba9eff] transition-all" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined hover:text-[#ba9eff] transition-all" data-icon="history">history</button>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/30"></div>
+<button class="text-[#ba9eff] font-headline text-sm tracking-wide font-bold hover:brightness-110">Upgrade</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/20">
+<img alt="Researcher Profile" class="w-full h-full object-cover" data-alt="professional headshot of a researcher in a modern office with soft cinematic lighting and bokeh background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZ6HQGvqHwrIL8lh3bV6MDuzGB8Hr7Av3lwCNfqxjcvjNEbxvzUCYbdarzLq4Ekad2vh1-wZiyTpnHAVOE3x8vvkHotu6FJ1yLOwke4KHf4QWn6dh3M6VmjIfB3KzbQ0QLY88wqMmEe1JZdYIIzi6HUxBCaiKfe1fh-bUn7CU5UrXIwz-IUkar7mNPV41b4JYY63VeMMCGfof53jMWVnuZ-auh-QyVxs8oRbAwPfnnJDVAvcuKGlmXq0Lh5mhJ7K3MkCBh9A1rgyP"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-10 pb-12 min-h-screen">
+<!-- Header Section -->
+<section class="mb-12">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label text-xs text-primary uppercase tracking-[0.3em]">Operational Overview</span>
+<h2 class="text-4xl font-extrabold font-headline tracking-tighter mt-2">Observatory <span class="text-primary">Terminal</span></h2>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-xl bg-surface-container-high text-on-surface text-sm font-headline font-bold hover:bg-surface-container-highest transition-all border border-outline-variant/10">Export Summary</button>
+<button class="px-6 py-3 rounded-xl bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed text-sm font-headline font-bold scale-95 active:scale-90 transition-transform shadow-lg shadow-primary/10">Start New Research</button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Research Impact - Stats -->
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-6">
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Active Nodes</p>
+<h3 class="text-3xl font-extrabold font-headline mt-2">1,284</h3>
+<div class="flex items-center gap-1 mt-4 text-xs text-primary font-label">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12.4% vs last period</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group">
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Data Processed</p>
+<h3 class="text-3xl font-extrabold font-headline mt-2">42.8 TB</h3>
+<div class="flex items-center gap-1 mt-4 text-xs text-primary font-label">
+<span class="material-symbols-outlined text-sm">query_stats</span>
+<span>Peak performance 99.2%</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden group">
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Global Reach</p>
+<h3 class="text-3xl font-extrabold font-headline mt-2">84 Citations</h3>
+<div class="flex items-center gap-1 mt-4 text-xs text-primary font-label">
+<span class="material-symbols-outlined text-sm">public</span>
+<span>14 International Journals</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions Panel -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-high rounded-xl p-8 glass-panel border border-outline-variant/10 flex flex-col justify-between">
+<div>
+<h4 class="font-headline font-bold text-lg mb-4">Command Center</h4>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container-highest hover:bg-surface-bright transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_upload">cloud_upload</span>
+<span class="text-sm font-medium">Upload Raw Data</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container-highest hover:bg-surface-bright transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<span class="text-sm font-medium">Generate Insight Report</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container-highest hover:bg-surface-bright transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="share">share</span>
+<span class="text-sm font-medium">Publish to Network</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Your Projects Section -->
+<div class="col-span-12 lg:col-span-8">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline font-bold text-xl">Active Projects</h4>
+<button class="text-sm font-label text-primary hover:underline">View Repository</button>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Project Card 1 -->
+<div class="bg-surface-container-low rounded-xl p-6 hover:bg-surface-container-high transition-all group border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-primary/10 px-3 py-1 rounded-full">
+<span class="font-label text-[10px] text-primary uppercase font-bold tracking-wider">Analyzing</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<h5 class="font-headline font-bold text-lg mb-1">Neural Topology Synthesis</h5>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Mapping three-dimensional cortical layers using high-frequency resonance data.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label text-on-surface-variant">
+<span>Completion</span>
+<span class="text-on-surface">64%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 64%"></div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="bg-surface-container-low rounded-xl p-6 hover:bg-surface-container-high transition-all group border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-secondary-container/30 px-3 py-1 rounded-full">
+<span class="font-label text-[10px] text-secondary-dim uppercase font-bold tracking-wider">Complete</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<h5 class="font-headline font-bold text-lg mb-1">Deep Sea Acoustic Mapping</h5>
+<p class="text-on-surface-variant text-sm mb-6 line-clamp-2">Analysis of thermal vents and bioluminescent patterns in the Mariana region.</p>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label text-on-surface-variant">
+<span>Completion</span>
+<span class="text-on-surface">100%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Insights (Editorial Feed) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline font-bold text-xl">Recent Insights</h4>
+</div>
+<div class="flex-1 space-y-4">
+<div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-outline-variant/5">
+<div class="h-32 overflow-hidden bg-surface-container-highest relative">
+<img alt="Abstract Data Visualization" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80" data-alt="vibrant neon purple and blue abstract 3d data visualization showing interconnected nodes and neural pathways in a dark void" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRTwWDFdjRhQaZ0zXIUjNaImC7UVs7ayM11_f5uhobX5c-vQ4tHMl3-Xr8OBDR6dxpsH1O6kBjCyzwC8PhYby0Qv7hqj4s44vxI0ntl34-RleTve7HK9bElrYrSLrPHrgPQxBMXI1g0PAyxf3tDHTD1IpsouEV9YEj3m9TcnOjoyPQucSWWaPxOtm1Z9-LjcjjTEOBLFIIUfkOJ9wNpTacX3YaBTPCRXydxNKxrqRTP-9kkvO4Uqq_J7O5EgpCnoPO_1QmWQbCJ3ga"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-4 pt-0 -mt-6 relative z-10">
+<span class="font-label text-[10px] text-primary uppercase tracking-widest bg-surface-container-low px-2 py-1 rounded shadow-sm">AI Ethics</span>
+<h6 class="font-headline font-bold text-sm mt-3 group-hover:text-primary transition-colors">The paradox of generative models in qualitative study.</h6>
+<p class="text-[11px] text-on-surface-variant mt-1">2 hours ago • 4 min read</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl overflow-hidden flex flex-col group cursor-pointer border border-outline-variant/5">
+<div class="h-32 overflow-hidden bg-surface-container-highest relative">
+<img alt="Cyber Security Circuitry" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80" data-alt="detailed macro shot of futuristic electronic circuit board glowing with purple light pulses and sharp metallic textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTG1KgHf7uI-_hyK2dq5rrZqBVjk-izUocE9S6MKXLF8omocLVArJq43Lp2W59HFGHcrb16fBcMDiPjjS8vdkeBgT_AAxk5u5976iqf6OBQ3ZmM4BGTxOoR7Xjeh0U7wrzY_nfv8VBh0DtwpeWTEh9uPatigLr5WdYWLX3DqYjSbQueP-HpWOlFF3VMqSgHJVc6SvzoqRh385rRG2VXyeVMf_GoRYuvVjyG3v4GSz_ncN0lwAWhVSAV6jPzCI5dxTgSJ8vU-I5eep6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+<div class="p-4 pt-0 -mt-6 relative z-10">
+<span class="font-label text-[10px] text-primary uppercase tracking-widest bg-surface-container-low px-2 py-1 rounded shadow-sm">Quantum Systems</span>
+<h6 class="font-headline font-bold text-sm mt-3 group-hover:text-primary transition-colors">Entropy reduction in cold-state computing arrays.</h6>
+<p class="text-[11px] text-on-surface-variant mt-1">6 hours ago • 8 min read</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Full-Width "Global Research Hub" Section -->
+<div class="col-span-12 mt-6">
+<div class="bg-surface-container-low rounded-xl p-8 flex items-center justify-between border border-outline-variant/5">
+<div class="flex items-center gap-8">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-4xl" data-icon="hub">hub</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl">Global Research Network is Online</h4>
+<p class="text-on-surface-variant max-w-lg mt-1">Sync your findings with the observatory cloud to receive peer reviews and collaborative AI cross-analysis from verified laboratory nodes.</p>
+</div>
+</div>
+<button class="px-8 py-4 rounded-xl bg-surface-container-highest font-headline font-bold text-sm hover:text-primary transition-all border border-outline-variant/10">Synchronize Nodes</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Floating Action Button - Only on Home/Main Dashboard -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed shadow-2xl shadow-primary/40 flex items-center justify-center group z-50">
+<span class="material-symbols-outlined text-3xl group-hover:rotate-90 transition-transform duration-300" data-icon="add">add</span>
+</button>
+</body></html>
